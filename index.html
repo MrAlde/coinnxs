@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenSPORT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">⚽️</div>
+      <div>
+        <strong>OPENCLOSE_SPORT</strong>
+        <span>TOP ONLINE BETTING INDONESIA</span>
+      </div>
+    </div>
+
+    <nav class="main-nav">
+      <button class="nav-btn active">Olahraga</button>
+      <button class="nav-btn">Live Match</button>
+      <button class="nav-btn">Hasil</button>
+      <button class="nav-btn">Riwayat</button>
+    </nav>
+
+    <div class="top-actions">
+      <div class="balance-panel">
+        <span>Saldo</span>
+        <strong id="topBalance">Rp0</strong>
+      </div>
+      <button id="resetBalance" class="reset-btn">Deposit Kilat</button>
+      <button class="profile-btn">K</button>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-title">Menu</div>
+
+      <button class="side-menu active"><span>🎟️</span>Tiket</button>
+      <button class="side-menu"><span>📋</span>Taruhan Saya</button>
+      <button class="side-menu"><span>⭐</span>Favorit</button>
+
+      <div class="ticket-box">
+        <div class="ticket-head">
+          <span>Tiket</span>
+          <button id="clearTicket">Hapus</button>
+        </div>
+
+        <div id="ticketItems" class="ticket-items">
+          <p class="empty-ticket">Belum ada pilihan pertandingan.</p>
+        </div>
+
+        <div class="bet-panel">
+          <label for="stakeInput">Nominal taruhan</label>
+          <div class="money-input">
+            <span>Rp</span>
+            <input id="stakeInput" type="number" min="1000" step="1000" value="10000" />
+          </div>
+
+          <div class="quick-stakes">
+            <button data-stake="10000">10K</button>
+            <button data-stake="50000">50K</button>
+            <button data-stake="100000">100K</button>
+          </div>
+
+          <div class="ticket-calc">
+            <div><span>Total odds</span><strong id="totalOdds">0.00</strong></div>
+            <div><span>Potensi kembali</span><strong id="potentialReturn">Rp0</strong></div>
+            <div><span>Sisa Saldo</span><strong id="balanceAfter">Rp0</strong></div>
+          </div>
+
+          <button id="demoSubmit" class="submit-btn">Pasang Taruhan</button>
+          <p class="virtual-note">Pastikan feeling anda sudah benar dan tepat agar tidak selalu Rungkad.</p>
+        </div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <section class="toolbar">
+        <div class="tabs">
+          <button class="tab active" data-filter="all">Semua</button>
+          <button class="tab" data-filter="live">Live</button>
+          <button class="tab" data-filter="today">Hari Ini</button>
+        </div>
+
+        <div class="search-wrap">
+          <input id="searchInput" type="search" placeholder="Cari tim atau liga..." />
+          <select id="leagueSelect">
+            <option value="all">Semua Liga</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="hero-card">
+        <div>
+          <span class="eyebrow">SPORTS DASHBOARD</span>
+          <h1>Pusat pertandingan sepak bola</h1>
+          <p>Pilih odds, masukkan nominal , lalu simpan taruhan.</p>
+        </div>
+        <div class="hero-stat">
+          <span>Pertandingan</span>
+          <strong id="matchTotal">0</strong>
+        </div>
+      </section>
+
+      <section id="matchContainer" class="match-container"></section>
+
+      <section class="history-card">
+        <div class="history-head">
+          <div>
+            <span class="eyebrow dark">TARUHAN SAYA</span>
+            <h2>Tiket taruhan tersimpan</h2>
+          </div>
+          <button id="clearHistory" class="secondary-btn">Hapus riwayat</button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
