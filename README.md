@@ -1,12 +1,16 @@
-# B18 PROMO RECAP V1.0
+# B18 PROMO RECAP V1.1
 
-Repository ini sekarang digunakan untuk dashboard rekap promosi B18.
+Dashboard untuk merekap transaksi B18 berdasarkan **Description** dan **Amt**.
 
 ## Cara menggunakan
 1. Buka website GitHub Pages.
-2. Klik **Pilih File Excel**.
-3. Pilih file .xlsx, .xls, atau .csv.
-4. Aplikasi mendeteksi kolom **Description** dan **Amt** secara otomatis.
+2. Di Excel, blok seluruh tabel transaksi termasuk baris judul kolom.
+3. Tekan **Ctrl+C**.
+4. Klik kotak paste di dashboard lalu tekan **Ctrl+V**.
+5. Klik **Proses Data**. Shortcut **Ctrl+Enter** di kotak paste juga bisa digunakan.
+6. Gunakan filter Description, Brand, dan tanggal untuk menyaring hasil.
+
+Header **Description** dan **Amt.** dikenali otomatis. Kolom seperti Remarks, Payment, Payment Details, dan Current Credit Balance tidak dipakai untuk perhitungan.
 
 ## Fitur
 - Mengelompokkan Description yang sama (tidak membedakan huruf besar/kecil dan spasi berulang).
@@ -17,7 +21,6 @@ Repository ini sekarang digunakan untuk dashboard rekap promosi B18.
 - Export Excel menjadi dua sheet: Rekap Description dan Detail Transaksi.
 
 ## Catatan
-- Current Credit Balance, Remarks, Payment, dan kolom lain tidak digunakan dalam perhitungan.
 - Nilai positif dan negatif Amt dijumlahkan sesuai tanda aslinya.
-- File diproses di browser pengguna; tidak dikirim ke server.
-- Library Excel dimuat dari CDN, jadi koneksi internet diperlukan saat aplikasi dibuka.
+- Data yang ditempel diproses di browser pengguna; tidak dikirim ke server.
+- Export Excel memerlukan library Excel dari CDN, sehingga koneksi internet diperlukan untuk fitur export.
