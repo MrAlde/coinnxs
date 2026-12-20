@@ -1,4 +1,4 @@
-# B18 PROMO RECAP V1.4
+# B18 PROMO RECAP V1.5
 
 Dashboard untuk merekap transaksi B18 dari data yang ditempel langsung dari Excel.
 
@@ -16,7 +16,7 @@ Dashboard mempertahankan empat kelompok utama yang dijumlahkan bersama:
 - **BONUS ROLLINGAN**: seluruh transaksi yang nama Description-nya mengandung Bonus Rollingan digabung menjadi satu total.
 - **BONUS DEPO 20% SLOT**: seluruh transaksi yang nama Description-nya mengandung Bonus Depo 20% Slot digabung menjadi satu total.
 
-Bonus lain di luar dua kelompok utama tersebut otomatis dibuat menjadi kategori tambahan berdasarkan nama Description. Contohnya **BONUS NEW MEMBER 100%** mendapat satu baris sendiri; seluruh transaksi dengan nama Description yang sama digabung menjadi satu total. Jika ada jenis bonus baru lain, kategori tersebut ikut muncul otomatis.
+Bonus lain di luar kelompok utama otomatis dibuat menjadi kategori tambahan berdasarkan nama bonus sebelum kode klaim dalam tanda kurung siku dan nama akun. Contohnya **BONUS NEW MEMBER 100%** mendapat satu baris sendiri; semua klaim bonus new member dengan ID dan nama akun berbeda digabung menjadi satu total. Jika ada jenis bonus baru lain, kategori tersebut ikut muncul otomatis. Pengelompokan ini berlaku di tabel Rekap Kategori maupun Rekap Description; tabel Detail Transaksi tetap menyimpan setiap baris aslinya.
 
 Setiap kategori menampilkan jumlah **ID unik** dari kolom **Remarks**, jumlah baris transaksi, dan total nominal **Amt**. Remarks kosong tidak dihitung sebagai ID; nominal setiap baris tetap dijumlahkan. ID Remarks yang sama dihitung satu kali untuk jumlah ID.
 ## Rekap dan export

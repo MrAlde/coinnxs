@@ -19,7 +19,7 @@
 </head>
 <body>
 <div class="wrap">
-<header><div class="brand"><div class="logo">B18</div><div><h1>B18 PROMO RECAP</h1><div class="sub">Dashboard rekap Description & total Amt</div></div></div><div class="version">V1.4 FIXED + AUTO BONUS GROUPS</div></header>
+<header><div class="brand"><div class="logo">B18</div><div><h1>B18 PROMO RECAP</h1><div class="sub">Dashboard rekap Description & total Amt</div></div></div><div class="version">V1.5 GROUP BONUS CLAIMS</div></header>
 <section class="panel upload">
  <div class="upload-row"><div class="upload-copy"><strong>Tempel data transaksi dari Excel</strong><span>Blok seluruh tabel di Excel (termasuk judul kolom), tekan Ctrl+C, lalu paste di kotak bawah.</span></div>
  <div class="actions"><button class="btn primary" id="processBtn">Proses Data</button><button class="btn green" id="exportBtn" disabled>Export Excel</button><button class="btn" id="clearBtn" disabled>Bersihkan</button></div></div>
@@ -105,34 +105,48 @@
    $("exportBtn").disabled=false;$("clearBtn").disabled=false;applyFilters();showTab("summary");
   }catch(err){$("status").textContent="Gagal memproses data: "+err.message;$("status").style.color="#ff9baa";}
  }
+ function groupInfo(description){
+  const original=txt(description)||"(TANPA DESCRIPTION)";
+  const d=norm(original);
+  if(d.includes("bonus rollingan"))return {key:"category:bonus:rollingan",label:"BONUS ROLLINGAN",type:"bonus"};
+  if(d.includes("bonus depo 20% slot")||d.includes("depo 20% slot"))return {key:"category:bonus:depo20slot",label:"BONUS DEPO 20% SLOT",type:"bonus"};
+  if(d.includes("bonus new member 100%"))return {key:"category:bonus:newmember100",label:"BONUS NEW MEMBER 100%",type:"bonus"};
+  if(d.includes("bonus")){
+   let label=original.replace(/^\\s*promotion\\s+claim\\s*:\\s*/i,"");
+   label=label.replace(/\\s*-\\s*\\[[^\\]]+\\].*$/,"").trim();
+   label=label.replace(/\\s+/g," ");
+   if(!label)label="BONUS LAINNYA";
+   return {key:"category:bonus:"+norm(label),label,type:"bonus"};
+  }
+  if(d.includes("deposit"))return {key:"category:deposit",label:"DEPOSIT",type:"deposit"};
+  if(d.includes("withdraw"))return {key:"category:withdraw",label:"WITHDRAW",type:"withdraw"};
+  return {key:"description:"+d,label:original,type:"description"};
+ }
  function groupsOf(rows){
-  let map=new Map();rows.forEach(r=>{let key=norm(r.description);if(!map.has(key))map.set(key,{description:r.description,count:0,total:0,pos:0,neg:0});let g=map.get(key);g.count++;g.total+=r.amt;if(r.amt>0)g.pos+=r.amt;if(r.amt<0)g.neg+=r.amt;});
+  let map=new Map();
+  rows.forEach(r=>{
+   const info=groupInfo(r.description);
+   if(!map.has(info.key))map.set(info.key,{key:info.key,description:info.label,type:info.type,count:0,total:0,pos:0,neg:0});
+   const g=map.get(info.key);g.count++;g.total+=r.amt;
+   if(r.amt>0)g.pos+=r.amt;if(r.amt<0)g.neg+=r.amt;
+  });
   return [...map.values()].sort((a,b)=>Math.abs(b.total)-Math.abs(a.total)||b.count-a.count);
  }
  function categoryTotals(rows){
-  function summarize(label,matched){
-   const ids=new Set(matched.map(r=>norm(r.remarks)).filter(v=>v&& !["-","n/a","na","null","undefined"].includes(v)));
-   return {label,idCount:ids.size,count:matched.length,total:matched.reduce((sum,r)=>sum+r.amt,0)};
-  }
-  const isRolling=d=>d.includes("bonus rollingan");
-  const isBonusDepo=d=>d.replace(/\\s*%\\s*/g,"%").includes("bonus depo 20% slot")||d.replace(/\\s*%\\s*/g,"%").includes("depo 20% slot");
-  const result=[
-   summarize("DEPOSIT",rows.filter(r=>{const d=norm(r.description);return !d.includes("bonus")&&d.includes("deposit");})),
-   summarize("WITHDRAW",rows.filter(r=>{const d=norm(r.description);return !d.includes("bonus")&&d.includes("withdraw");})),
-   summarize("BONUS ROLLINGAN",rows.filter(r=>isRolling(norm(r.description)))),
-   summarize("BONUS DEPO 20% SLOT",rows.filter(r=>isBonusDepo(norm(r.description))))
-  ];
-  const otherBonus=new Map();
+  const map=new Map();
   rows.forEach(r=>{
-   const key=norm(r.description);
-   if(!key.includes("bonus")||isRolling(key)||isBonusDepo(key))return;
-   if(!otherBonus.has(key))otherBonus.set(key,{label:r.description,rows:[]});
-   otherBonus.get(key).rows.push(r);
+   const info=groupInfo(r.description);
+   if(!["deposit","withdraw","bonus"].includes(info.type))return;
+   if(!map.has(info.key))map.set(info.key,{key:info.key,label:info.label,rows:[],ids:new Set(),total:0});
+   const g=map.get(info.key);g.rows.push(r);g.total+=r.amt;
+   const id=norm(r.remarks);
+   if(id&&!["-","n/a","na","null","undefined"].includes(id))g.ids.add(id);
   });
-  const extra=[...otherBonus.values()]
-   .sort((a,b)=>a.label.localeCompare(b.label,"id"))
-   .map(item=>summarize(item.label,item.rows));
-  return result.concat(extra);
+  return [...map.values()].map(g=>({label:g.label,idCount:g.ids.size,count:g.rows.length,total:g.total,type:groupInfo(g.label).type}))
+   .sort((a,b)=>{
+    const order={"deposit":0,"withdraw":1,"bonus":2};
+    return (order[a.type]??3)-(order[b.type]??3)||a.label.localeCompare(b.label,"id");
+   });
  }
  function applyFilters(){
   let q=norm($("searchInput").value),brand=$("brandSelect").value,from=$("dateFrom").value,to=$("dateTo").value;
@@ -142,16 +156,17 @@
  function render(){
   let groups=groupsOf(filteredRows),categories=categoryTotals(filteredRows),sum=filteredRows.reduce((a,r)=>a+r.amt,0),pos=filteredRows.reduce((a,r)=>a+Math.max(0,r.amt),0),neg=filteredRows.reduce((a,r)=>a+Math.min(0,r.amt),0);
   $("kpiRows").textContent=filteredRows.length.toLocaleString("id-ID");$("kpiDesc").textContent=groups.length.toLocaleString("id-ID");$("kpiNet").textContent=fmt(sum);$("kpiNet").className="kpi-value "+(sum<0?"red-text":sum>0?"green-text":"");$("kpiPositive").textContent=fmt(pos);$("negativeInfo").textContent="Total Amt negatif: "+fmt(neg);
-  $("filterInfo").textContent=filteredRows.length.toLocaleString("id-ID")+" transaksi · "+groups.length.toLocaleString("id-ID")+" Description";$("summaryCount").textContent=groups.length.toLocaleString("id-ID")+" kelompok";
+  $("filterInfo").textContent=filteredRows.length.toLocaleString("id-ID")+" transaksi · "+groups.length.toLocaleString("id-ID")+" kelompok";$("summaryCount").textContent=groups.length.toLocaleString("id-ID")+" kelompok";
   $("categoryBody").innerHTML=categories.map(c=>'<tr><td><strong>'+esc(c.label)+'</strong></td><td class="num">'+c.idCount.toLocaleString("id-ID")+'</td><td class="num">'+c.count.toLocaleString("id-ID")+'</td><td class="num '+(c.total<0?"red-text":c.total>0?"green-text":"")+'">'+fmt(c.total)+'</td></tr>').join("");
   $("categoryScope").textContent=filteredRows.length.toLocaleString("id-ID")+" transaksi sesuai filter";
-  $("summaryBody").innerHTML=groups.length?groups.map(g=>'<tr class="'+(selectedDescription&&norm(selectedDescription)===norm(g.description)?"selected":"")+'"><td class="desc"><a class="row-link" data-desc="'+esc(g.description)+'">'+esc(g.description)+'</a></td><td class="num"><span class="count">'+g.count.toLocaleString("id-ID")+' transaksi</span></td><td class="num '+(g.total<0?"red-text":g.total>0?"green-text":"")+'">'+fmt(g.total)+'</td><td class="num green-text">'+fmt(g.pos)+'</td><td class="num red-text">'+fmt(g.neg)+'</td></tr>').join(""):'<tr><td colspan="5" class="empty">Tidak ada transaksi yang cocok dengan filter.</td></tr>';
-  $("summaryBody").querySelectorAll("[data-desc]").forEach(a=>a.addEventListener("click",()=>{selectedDescription=a.getAttribute("data-desc");showAllDetails=false;render();showTab("detail");}));
+  $("summaryBody").innerHTML=groups.length?groups.map(g=>'<tr class="'+(selectedDescription===g.key?"selected":"")+'"><td class="desc"><a class="row-link" data-group-key="'+esc(g.key)+'">'+esc(g.description)+'</a></td><td class="num"><span class="count">'+g.count.toLocaleString("id-ID")+' transaksi</span></td><td class="num '+(g.total<0?"red-text":g.total>0?"green-text":"")+'">'+fmt(g.total)+'</td><td class="num green-text">'+fmt(g.pos)+'</td><td class="num red-text">'+fmt(g.neg)+'</td></tr>').join(""):'<tr><td colspan="5" class="empty">Tidak ada transaksi yang cocok dengan filter.</td></tr>';
+  $("summaryBody").querySelectorAll("[data-group-key]").forEach(a=>a.addEventListener("click",()=>{selectedDescription=a.getAttribute("data-group-key");showAllDetails=false;render();showTab("detail");}));
   renderDetails();
  }
  function renderDetails(){
-  let rows=showAllDetails?filteredRows:(selectedDescription?filteredRows.filter(r=>norm(r.description)===norm(selectedDescription)):[]);
-  $("detailSubtitle").textContent=showAllDetails?"Menampilkan semua "+rows.length+" transaksi yang sesuai filter.":selectedDescription?rows.length+" transaksi untuk: "+selectedDescription:"Pilih Description pada tab Rekap Description untuk melihat detail.";
+  const selectedGroup=selectedDescription?groupsOf(filteredRows).find(g=>g.key===selectedDescription):null;
+  let rows=showAllDetails?filteredRows:(selectedDescription?filteredRows.filter(r=>groupInfo(r.description).key===selectedDescription):[]);
+  $("detailSubtitle").textContent=showAllDetails?"Menampilkan semua "+rows.length+" transaksi yang sesuai filter.":selectedGroup?rows.length+" transaksi untuk kategori: "+selectedGroup.description:"Pilih Description pada tab Rekap Description untuk melihat detail.";
   $("detailBody").innerHTML=rows.length?rows.map(r=>'<tr><td>'+esc(r.dateDisplay)+'</td><td>'+esc(r.brand||"-")+'</td><td class="desc">'+esc(r.description)+'</td><td>'+esc(r.remarks||"-")+'</td><td class="num '+(r.amt<0?"red-text":r.amt>0?"green-text":"")+'">'+fmt(r.amt)+'</td></tr>').join(""):'<tr><td colspan="5" class="empty">Pilih Description atau klik Tampilkan Semua.</td></tr>';
  }
  function showTab(t){let s=t==="summary";$("summaryPanel").classList.toggle("hidden",!s);$("detailPanel").classList.toggle("hidden",s);$("summaryTab").classList.toggle("active",s);$("detailTab").classList.toggle("active",!s);}
