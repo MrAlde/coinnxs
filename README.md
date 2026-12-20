@@ -1,4 +1,4 @@
-# B18 PROMO RECAP V2.1
+# B18 PROMO RECAP V2.2
 
 Dashboard untuk merekap transaksi B18 dari data yang ditempel langsung dari Excel.
 
@@ -24,7 +24,7 @@ Dashboard menggabungkan transaksi ke kategori:
 
 Pengelompokan berlaku di tabel Rekap Kategori dan Rekap Description. Detail Transaksi tetap menyimpan setiap baris Description aslinya. Kata Bonus yang hanya muncul sebagai bagian nama akun (misalnya Deposit B18Bonus333) tidak akan mengubah transaksi Deposit menjadi kategori bonus.
 
-Setiap kategori menampilkan jumlah **ID unik** dari kolom **Remarks**, jumlah baris transaksi, dan total nominal **Amt**. Remarks kosong tidak dihitung sebagai ID; nominal setiap baris tetap dijumlahkan. ID Remarks yang sama dihitung satu kali untuk jumlah ID.
+Setiap kategori menampilkan jumlah baris transaksi dan total nominal dari kolom **Amt**. Kolom Remarks tidak digunakan untuk menghitung jumlah pada tabel rekap kategori.
 ## Rekap dan export
 - Rekap Description: Description identik digabung, dengan jumlah transaksi, total Amt bersih, subtotal positif, dan subtotal negatif.
 - Detail transaksi menampilkan Date & Time, Brand, Description, Remarks/ID, dan Amt.
