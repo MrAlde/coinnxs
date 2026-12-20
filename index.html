@@ -1,128 +1,118 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OpenSPORT</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B18 Promo Recap</title>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+:root{--bg:#08111f;--panel:#101d31;--line:#263b58;--text:#e8f0ff;--muted:#8ea3c2;--purple:#8b83ff;--green:#48d6a1;--red:#ff7f91}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#17264a 0,transparent 32%),var(--bg);color:var(--text);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif}button,input,select{font:inherit}
+.wrap{max-width:1500px;margin:auto;padding:25px}header{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#5c73ff,#a16bff);display:grid;place-items:center;font-weight:900;font-size:17px}h1{font-size:22px;margin:0}.sub{font-size:12px;color:var(--muted)}.version{font-size:11px;font-weight:800;color:#c3bdff;background:#292853;border:1px solid #514d91;border-radius:99px;padding:7px 11px}
+.panel{background:linear-gradient(145deg,#12213aee,#0d192bee);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 34px #0002}.upload,.filters{padding:17px;margin-bottom:16px}.upload-row{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.upload-copy strong{display:block}.upload-copy span,.muted{font-size:12px;color:var(--muted)}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid #344a6b;background:#172943;color:var(--text);padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:700}.btn.primary{background:linear-gradient(120deg,#6576ff,#956bff);border:0}.btn.green{background:#123d3a;border-color:#246b61;color:#8df0cc}.btn:disabled{opacity:.4;cursor:not-allowed}#fileInput{display:none}.drop{margin-top:13px;border:1px dashed #496184;border-radius:12px;padding:15px;text-align:center;color:#9eb3d1;background:#0b1729;cursor:pointer}.drop.drag{border-color:var(--purple);background:#22234a}.file-name,.status{margin-top:9px;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.kpi{padding:16px;min-height:105px}.kpi-label{font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:#9db0cd;font-weight:800}.kpi-value{font-size:25px;font-weight:900;margin:7px 0 1px;font-variant-numeric:tabular-nums}.kpi-note{font-size:11px;color:var(--muted)}.green-text{color:var(--green)}.red-text{color:var(--red)}.purple-text{color:#b4a8ff}
+.filter-grid{display:grid;grid-template-columns:minmax(220px,2fr) minmax(130px,1fr) 150px 150px auto;gap:9px}.control{width:100%;min-width:0;border:1px solid #304563;background:#0a172a;color:var(--text);padding:11px 12px;border-radius:10px;outline:none}.control:focus{border-color:var(--purple)}.section-head,.table-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}.section-head h2,.table-top h2{font-size:14px;margin:0}
+.tabs{display:flex;gap:8px;margin-bottom:13px;flex-wrap:wrap}.tab{padding:9px 14px;border-radius:10px;border:1px solid #2a3d5a;background:#0e1b2e;color:#9eb0cd;cursor:pointer;font-weight:800;font-size:12px}.tab.active{background:#302d68;border-color:#625de0;color:#fff}
+.table-panel{overflow:hidden;margin-bottom:16px}.table-top{padding:15px 17px;border-bottom:1px solid var(--line);margin:0}.table-top span{font-size:11px;color:var(--muted)}.table-scroll{overflow:auto;max-height:500px}table{border-collapse:collapse;width:100%;min-width:760px}th{position:sticky;top:0;background:#192a44;color:#9fb4d3;text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.5px;padding:12px;z-index:1}td{padding:11px 12px;border-top:1px solid #213650;font-size:12px;vertical-align:top}tbody tr:hover{background:#172945}tr.selected{background:#252957}.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.desc{max-width:720px;min-width:300px;overflow-wrap:anywhere}.row-link{color:#c4c0ff;text-decoration:none;font-weight:700;cursor:pointer}.row-link:hover{text-decoration:underline}.count{display:inline-block;padding:3px 8px;border:1px solid #3a5275;border-radius:99px;color:#bfd1ec;font-size:10px}.empty{padding:38px 15px;text-align:center;color:var(--muted)}.hidden{display:none!important}.foot{text-align:center;color:#7187a7;font-size:11px;padding:5px 0 18px}
+@media(max-width:1000px){.kpis{grid-template-columns:repeat(2,1fr)}.filter-grid{grid-template-columns:1fr 1fr}.filter-grid .wide{grid-column:span 2}}@media(max-width:600px){.wrap{padding:13px}.kpis{gap:8px}.kpi{padding:12px;min-height:95px}.kpi-value{font-size:19px}header{align-items:flex-start}.version{font-size:10px}.filter-grid{grid-template-columns:1fr}.filter-grid .wide{grid-column:auto}}
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-icon">⚽️</div>
-      <div>
-        <strong>OPENCLOSE_SPORT</strong>
-        <span>TOP ONLINE BETTING INDONESIA</span>
-      </div>
-    </div>
-
-    <nav class="main-nav">
-      <button class="nav-btn active">Olahraga</button>
-      <button class="nav-btn">Live Match</button>
-      <button class="nav-btn">Hasil</button>
-      <button class="nav-btn">Riwayat</button>
-    </nav>
-
-    <div class="top-actions">
-      <div class="balance-panel">
-        <span>Saldo</span>
-        <strong id="topBalance">Rp0</strong>
-      </div>
-      <button id="resetBalance" class="reset-btn">Deposit Kilat</button>
-      <button class="profile-btn">K</button>
-    </div>
-  </header>
-
-  <div class="app-layout">
-    <aside class="sidebar">
-      <div class="sidebar-title">Menu</div>
-
-      <button class="side-menu active"><span>🎟️</span>Tiket</button>
-      <button class="side-menu"><span>📋</span>Taruhan Saya</button>
-      <button class="side-menu"><span>⭐</span>Favorit</button>
-
-      <div class="ticket-box">
-        <div class="ticket-head">
-          <span>Tiket</span>
-          <button id="clearTicket">Hapus</button>
-        </div>
-
-        <div id="ticketItems" class="ticket-items">
-          <p class="empty-ticket">Belum ada pilihan pertandingan.</p>
-        </div>
-
-        <div class="bet-panel">
-          <label for="stakeInput">Nominal taruhan</label>
-          <div class="money-input">
-            <span>Rp</span>
-            <input id="stakeInput" type="number" min="1000" step="1000" value="10000" />
-          </div>
-
-          <div class="quick-stakes">
-            <button data-stake="10000">10K</button>
-            <button data-stake="50000">50K</button>
-            <button data-stake="100000">100K</button>
-          </div>
-
-          <div class="ticket-calc">
-            <div><span>Total odds</span><strong id="totalOdds">0.00</strong></div>
-            <div><span>Potensi kembali</span><strong id="potentialReturn">Rp0</strong></div>
-            <div><span>Sisa Saldo</span><strong id="balanceAfter">Rp0</strong></div>
-          </div>
-
-          <button id="demoSubmit" class="submit-btn">Pasang Taruhan</button>
-          <p class="virtual-note">Pastikan feeling anda sudah benar dan tepat agar tidak selalu Rungkad.</p>
-        </div>
-      </div>
-    </aside>
-
-    <main class="content">
-      <section class="toolbar">
-        <div class="tabs">
-          <button class="tab active" data-filter="all">Semua</button>
-          <button class="tab" data-filter="live">Live</button>
-          <button class="tab" data-filter="today">Hari Ini</button>
-        </div>
-
-        <div class="search-wrap">
-          <input id="searchInput" type="search" placeholder="Cari tim atau liga..." />
-          <select id="leagueSelect">
-            <option value="all">Semua Liga</option>
-          </select>
-        </div>
-      </section>
-
-      <section class="hero-card">
-        <div>
-          <span class="eyebrow">SPORTS DASHBOARD</span>
-          <h1>Pusat pertandingan sepak bola</h1>
-          <p>Pilih odds, masukkan nominal , lalu simpan taruhan.</p>
-        </div>
-        <div class="hero-stat">
-          <span>Pertandingan</span>
-          <strong id="matchTotal">0</strong>
-        </div>
-      </section>
-
-      <section id="matchContainer" class="match-container"></section>
-
-      <section class="history-card">
-        <div class="history-head">
-          <div>
-            <span class="eyebrow dark">TARUHAN SAYA</span>
-            <h2>Tiket taruhan tersimpan</h2>
-          </div>
-          <button id="clearHistory" class="secondary-btn">Hapus riwayat</button>
-        </div>
-        <div id="historyList" class="history-list"></div>
-      </section>
-    </main>
-  </div>
-
-  <div id="toast" class="toast"></div>
-  <script src="script.js"></script>
+<div class="wrap">
+<header><div class="brand"><div class="logo">B18</div><div><h1>B18 PROMO RECAP</h1><div class="sub">Dashboard rekap Description & total Amt</div></div></div><div class="version">V1.0 PROFESSIONAL</div></header>
+<section class="panel upload">
+ <div class="upload-row"><div class="upload-copy"><strong>Import data transaksi Excel</strong><span>File .xlsx, .xls, atau .csv · Kolom utama: Description dan Amt</span></div>
+ <div class="actions"><input id="fileInput" type="file" accept=".xlsx,.xls,.csv"><button class="btn primary" id="chooseBtn">Pilih File Excel</button><button class="btn green" id="exportBtn" disabled>Export Excel</button><button class="btn" id="clearBtn" disabled>Bersihkan</button></div></div>
+ <div class="drop" id="dropZone">Tarik file Excel ke sini atau klik untuk memilih file</div><div class="file-name" id="fileName">Belum ada file yang dipilih.</div><div class="status" id="status"></div>
+</section>
+<section class="kpis">
+ <div class="panel kpi"><div class="kpi-label">Total Transaksi</div><div class="kpi-value" id="kpiRows">0</div><div class="kpi-note">Baris sesuai filter</div></div>
+ <div class="panel kpi"><div class="kpi-label">Description Unik</div><div class="kpi-value purple-text" id="kpiDesc">0</div><div class="kpi-note">Kelompok Description</div></div>
+ <div class="panel kpi"><div class="kpi-label">Total Amt Bersih</div><div class="kpi-value" id="kpiNet">0.00</div><div class="kpi-note">Amt positif + negatif</div></div>
+ <div class="panel kpi"><div class="kpi-label">Total Amt Positif</div><div class="kpi-value green-text" id="kpiPositive">0.00</div><div class="kpi-note">Subtotal nominal positif</div></div>
+</section>
+<section class="panel filters"><div class="section-head"><h2>Filter Rekap</h2><small class="muted" id="filterInfo">Semua data</small></div>
+ <div class="filter-grid"><input class="control wide" id="searchInput" placeholder="Cari Description..."><select class="control" id="brandSelect"><option value="">Semua Brand</option></select><input class="control" type="date" id="dateFrom" title="Tanggal awal"><input class="control" type="date" id="dateTo" title="Tanggal akhir"><button class="btn" id="resetBtn">Reset Filter</button></div>
+ <div class="status" id="negativeInfo">Total Amt negatif: 0.00</div>
+</section>
+<div class="tabs"><button class="tab active" id="summaryTab">Rekap Description</button><button class="tab" id="detailTab">Detail Transaksi</button></div>
+<section class="panel table-panel" id="summaryPanel"><div class="table-top"><div><h2>Ringkasan per Description</h2><span>Description yang sama digabung dalam satu kelompok.</span></div><span id="summaryCount">0 kelompok</span></div>
+ <div class="table-scroll"><table><thead><tr><th style="width:55%">Description</th><th class="num">Jumlah Transaksi</th><th class="num">Total Amt Bersih</th><th class="num">Amt Positif</th><th class="num">Amt Negatif</th></tr></thead><tbody id="summaryBody"><tr><td colspan="5" class="empty">Upload Excel untuk mulai merekap.</td></tr></tbody></table></div></section>
+<section class="panel table-panel hidden" id="detailPanel"><div class="table-top"><div><h2>Detail Transaksi</h2><span id="detailSubtitle">Pilih Description untuk melihat rinciannya.</span></div><button class="btn" id="allDetailsBtn">Kosongkan Pilihan</button></div>
+ <div class="table-scroll"><table><thead><tr><th>Date & Time</th><th>Brand</th><th style="width:55%">Description</th><th class="num">Amt</th></tr></thead><tbody id="detailBody"><tr><td colspan="4" class="empty">Pilih Description pada tab rekap.</td></tr></tbody></table></div></section>
+<div class="foot">B18 Promo Recap · Pengelompokan berdasarkan Description · Perhitungan menggunakan nilai Amt asli</div>
+</div>
+<script>
+(function(){
+ const $=id=>document.getElementById(id);let allRows=[],filteredRows=[],selectedDescription=null,showAllDetails=false;
+ const fmt=n=>new Intl.NumberFormat("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(n)||0);
+ const txt=v=>String(v==null?"":v).trim(), norm=v=>txt(v).replace(/\s+/g," ").toLowerCase();
+ function esc(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+ function amount(v){
+  if(typeof v==="number"&&Number.isFinite(v))return v;if(v==null||v==="")return 0;
+  let s=String(v).trim();let neg=/^\(.*\)$/.test(s);s=s.replace(/[^\d,.\-]/g,"");
+  if(s.includes(",")&&s.includes(".")){if(s.lastIndexOf(",")>s.lastIndexOf("."))s=s.replace(/\./g,"").replace(",",".");else s=s.replace(/,/g,"");}
+  else if(s.includes(",")){let p=s.split(",");s=p.length===2&&p[1].length<=2?p[0].replace(/,/g,"")+"."+p[1]:s.replace(/,/g,"");}
+  else if(s.includes(".")){let p=s.split(".");if(p.length>2)s=p.slice(0,-1).join("")+"."+p[p.length-1];else if(p.length===2&&p[1].length===3)s=p[0]+p[1];}
+  let n=Number(s);return Number.isFinite(n)?(neg?-Math.abs(n):n):0;
+ }
+ function dateObj(v){
+  if(v instanceof Date&&!isNaN(v))return v;
+  if(typeof v==="number"&&window.XLSX){let p=XLSX.SSF.parse_date_code(v);if(p)return new Date(p.y,p.m-1,p.d,p.H,p.M,p.S);}
+  let d=new Date(v);return isNaN(d)?null:d;
+ }
+ function dkey(d){return d?[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-"):"";}
+ function ddisplay(v){return v instanceof Date&&!isNaN(v)?v.toLocaleString("id-ID"):txt(v);}
+ function detectHeader(data){
+  let aliases={brand:["brand"],date:["date & time","date time","datetime","date/time"],description:["description","deskripsi"],amt:["amt","amount","nominal"]};
+  for(let i=0;i<Math.min(data.length,30);i++){let cells=(data[i]||[]).map(x=>norm(x)),m={};Object.keys(aliases).forEach(k=>m[k]=cells.findIndex(x=>aliases[k].includes(x)));if(m.description>=0&&m.amt>=0)return {row:i,map:m};}
+  throw Error("Header Description dan Amt tidak ditemukan. Periksa nama kolom Excel.");
+ }
+ function loadFile(file){
+  if(!window.XLSX){$("status").textContent="Library Excel belum termuat. Periksa koneksi internet lalu refresh.";return;}
+  let reader=new FileReader();reader.onload=e=>{try{
+   let wb=XLSX.read(new Uint8Array(e.target.result),{type:"array",cellDates:true}),sheet=wb.Sheets[wb.SheetNames[0]],data=XLSX.utils.sheet_to_json(sheet,{header:1,raw:true,defval:""}),h=detectHeader(data),out=[];
+   for(let i=h.row+1;i<data.length;i++){let r=data[i]||[],desc=txt(r[h.map.description]),rawAmt=r[h.map.amt];if(!desc&&(rawAmt===""||rawAmt==null))continue;let dt=h.map.date>=0?r[h.map.date]:"",d=dateObj(dt);out.push({id:out.length+1,dateDisplay:ddisplay(dt),dateKey:dkey(d),brand:h.map.brand>=0?txt(r[h.map.brand]):"",description:desc||"(TANPA DESCRIPTION)",amt:amount(rawAmt)});}
+   if(!out.length)throw Error("Tidak ada baris transaksi yang dapat dibaca.");allRows=out;selectedDescription=null;showAllDetails=false;
+   $("fileName").textContent="File: "+file.name+" · "+out.length.toLocaleString("id-ID")+" baris · Sheet: "+wb.SheetNames[0];$("status").textContent="Berhasil membaca "+out.length.toLocaleString("id-ID")+" transaksi. Kolom Description dan Amt terdeteksi.";
+   let brands=[...new Set(out.map(x=>x.brand).filter(Boolean))].sort();$("brandSelect").innerHTML='<option value="">Semua Brand</option>'+brands.map(b=>'<option value="'+esc(b)+'">'+esc(b)+'</option>').join("");
+   $("exportBtn").disabled=false;$("clearBtn").disabled=false;applyFilters();showTab("summary");
+  }catch(err){$("status").textContent="Gagal membaca file: "+err.message;$("status").style.color="#ff9baa";}};reader.onerror=()=>$("status").textContent="File gagal dibaca.";reader.readAsArrayBuffer(file);
+ }
+ function groupsOf(rows){
+  let map=new Map();rows.forEach(r=>{let key=norm(r.description);if(!map.has(key))map.set(key,{description:r.description,count:0,total:0,pos:0,neg:0});let g=map.get(key);g.count++;g.total+=r.amt;if(r.amt>0)g.pos+=r.amt;if(r.amt<0)g.neg+=r.amt;});
+  return [...map.values()].sort((a,b)=>Math.abs(b.total)-Math.abs(a.total)||b.count-a.count);
+ }
+ function applyFilters(){
+  let q=norm($("searchInput").value),brand=$("brandSelect").value,from=$("dateFrom").value,to=$("dateTo").value;
+  filteredRows=allRows.filter(r=>(!q||norm(r.description).includes(q))&&(!brand||r.brand===brand)&&(!from||!r.dateKey||r.dateKey>=from)&&(!to||!r.dateKey||r.dateKey<=to));
+  selectedDescription=null;showAllDetails=false;render();
+ }
+ function render(){
+  let groups=groupsOf(filteredRows),sum=filteredRows.reduce((a,r)=>a+r.amt,0),pos=filteredRows.reduce((a,r)=>a+Math.max(0,r.amt),0),neg=filteredRows.reduce((a,r)=>a+Math.min(0,r.amt),0);
+  $("kpiRows").textContent=filteredRows.length.toLocaleString("id-ID");$("kpiDesc").textContent=groups.length.toLocaleString("id-ID");$("kpiNet").textContent=fmt(sum);$("kpiNet").className="kpi-value "+(sum<0?"red-text":sum>0?"green-text":"");$("kpiPositive").textContent=fmt(pos);$("negativeInfo").textContent="Total Amt negatif: "+fmt(neg);
+  $("filterInfo").textContent=filteredRows.length.toLocaleString("id-ID")+" transaksi · "+groups.length.toLocaleString("id-ID")+" Description";$("summaryCount").textContent=groups.length.toLocaleString("id-ID")+" kelompok";
+  $("summaryBody").innerHTML=groups.length?groups.map(g=>'<tr class="'+(selectedDescription&&norm(selectedDescription)===norm(g.description)?"selected":"")+'"><td class="desc"><a class="row-link" data-desc="'+esc(g.description)+'">'+esc(g.description)+'</a></td><td class="num"><span class="count">'+g.count.toLocaleString("id-ID")+' transaksi</span></td><td class="num '+(g.total<0?"red-text":g.total>0?"green-text":"")+'">'+fmt(g.total)+'</td><td class="num green-text">'+fmt(g.pos)+'</td><td class="num red-text">'+fmt(g.neg)+'</td></tr>').join(""):'<tr><td colspan="5" class="empty">Tidak ada transaksi yang cocok dengan filter.</td></tr>';
+  $("summaryBody").querySelectorAll("[data-desc]").forEach(a=>a.addEventListener("click",()=>{selectedDescription=a.getAttribute("data-desc");showAllDetails=false;render();showTab("detail");}));
+  renderDetails();
+ }
+ function renderDetails(){
+  let rows=showAllDetails?filteredRows:(selectedDescription?filteredRows.filter(r=>norm(r.description)===norm(selectedDescription)):[]);
+  $("detailSubtitle").textContent=showAllDetails?"Menampilkan semua "+rows.length+" transaksi yang sesuai filter.":selectedDescription?rows.length+" transaksi untuk: "+selectedDescription:"Pilih Description pada tab Rekap Description untuk melihat detail.";
+  $("detailBody").innerHTML=rows.length?rows.map(r=>'<tr><td>'+esc(r.dateDisplay)+'</td><td>'+esc(r.brand||"-")+'</td><td class="desc">'+esc(r.description)+'</td><td class="num '+(r.amt<0?"red-text":r.amt>0?"green-text":"")+'">'+fmt(r.amt)+'</td></tr>').join(""):'<tr><td colspan="4" class="empty">Pilih Description atau klik Tampilkan Semua.</td></tr>';
+ }
+ function showTab(t){let s=t==="summary";$("summaryPanel").classList.toggle("hidden",!s);$("detailPanel").classList.toggle("hidden",s);$("summaryTab").classList.toggle("active",s);$("detailTab").classList.toggle("active",!s);}
+ function exportExcel(){
+  if(!window.XLSX||!filteredRows.length)return;let g=groupsOf(filteredRows),summary=[["Description","Jumlah Transaksi","Total Amt Bersih","Amt Positif","Amt Negatif"],...g.map(x=>[x.description,x.count,x.total,x.pos,x.neg])],details=[["Date & Time","Brand","Description","Amt"],...filteredRows.map(x=>[x.dateDisplay,x.brand,x.description,x.amt])],wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(summary),"Rekap Description");XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(details),"Detail Transaksi");XLSX.writeFile(wb,"B18-Promo-Recap-"+new Date().toISOString().slice(0,10)+".xlsx");
+ }
+ $("chooseBtn").onclick=()=>$("fileInput").click();$("dropZone").onclick=()=>$("fileInput").click();$("fileInput").onchange=e=>{if(e.target.files[0])loadFile(e.target.files[0]);};
+ ["dragenter","dragover"].forEach(n=>$("dropZone").addEventListener(n,e=>{e.preventDefault();$("dropZone").classList.add("drag");}));["dragleave","drop"].forEach(n=>$("dropZone").addEventListener(n,e=>{e.preventDefault();$("dropZone").classList.remove("drag");}));$("dropZone").ondrop=e=>{let f=e.dataTransfer.files[0];if(f)loadFile(f);};
+ $("exportBtn").onclick=exportExcel;$("clearBtn").onclick=()=>{allRows=[];filteredRows=[];selectedDescription=null;showAllDetails=false;$("fileInput").value="";$("fileName").textContent="Belum ada file yang dipilih.";$("status").textContent="Data sudah dibersihkan.";$("searchInput").value="";$("brandSelect").innerHTML='<option value="">Semua Brand</option>';$("dateFrom").value="";$("dateTo").value="";$("exportBtn").disabled=true;$("clearBtn").disabled=true;render();showTab("summary");};
+ $("resetBtn").onclick=()=>{$("searchInput").value="";$("brandSelect").value="";$("dateFrom").value="";$("dateTo").value="";applyFilters();};
+ ["searchInput","brandSelect","dateFrom","dateTo"].forEach(id=>$(id).addEventListener(id==="searchInput"?"input":"change",applyFilters));
+ $("summaryTab").onclick=()=>showTab("summary");$("detailTab").onclick=()=>showTab("detail");$("allDetailsBtn").onclick=()=>{selectedDescription=null;showAllDetails=true;renderDetails();};
+})();
+</script>
 </body>
 </html>
