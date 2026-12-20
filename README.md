@@ -1,4 +1,4 @@
-# B18 PROMO RECAP V1.9
+# B18 PROMO RECAP V2.0
 
 Dashboard untuk merekap transaksi B18 dari data yang ditempel langsung dari Excel.
 
@@ -15,7 +15,7 @@ Dashboard menggabungkan transaksi ke kategori:
 - **WITHDRAW**: semua Description yang mengandung kata Withdraw sebagai kata utuh.
 - **REFERRAL**: semua transaksi Referral digabung menjadi satu kategori.
 - **KUPON MINGGUAN**: semua transaksi yang mengandung nama Kupon Mingguan digabung menjadi satu kategori, termasuk variasi kode kupon dan nama akun.
-- **BONUS CASHBACK**: semua variasi Bonus Cashback (persentase, Slot, Live Casino, Sportsbook, dan variasi lainnya) digabung menjadi satu kategori.
+- **BONUS CASHBACK**: semua Description yang mengandung kata **Cashback** digabung menjadi satu kategori, baik ada kata Bonus di depannya maupun tidak (misalnya Cashback Sabung Ayam, Cashback Slot, Live Casino, dan Sportsbook).
 - **BONUS ROLLINGAN**: seluruh transaksi Bonus Rollingan digabung.
 - **BONUS DEPO 20% SLOT**: seluruh transaksi Bonus Depo 20% Slot digabung.
 - **BONUS NEW MEMBER 100% SLOT**: seluruh transaksi Bonus New Member 100% Slot digabung.

@@ -19,7 +19,7 @@
 </head>
 <body>
 <div class="wrap">
-<header><div class="brand"><div class="logo">B18</div><div><h1>B18 PROMO RECAP</h1><div class="sub">Dashboard rekap Description & total Amt</div></div></div><div class="version">V1.9 WEEKLY COUPON CATEGORY</div></header>
+<header><div class="brand"><div class="logo">B18</div><div><h1>B18 PROMO RECAP</h1><div class="sub">Dashboard rekap Description & total Amt</div></div></div><div class="version">V2.0 CASHBACK KEYWORD GROUPING</div></header>
 <section class="panel upload">
  <div class="upload-row"><div class="upload-copy"><strong>Tempel data transaksi dari Excel</strong><span>Blok seluruh tabel di Excel (termasuk judul kolom), tekan Ctrl+C, lalu paste di kotak bawah.</span></div>
  <div class="actions"><button class="btn primary" id="processBtn">Proses Data</button><button class="btn green" id="exportBtn" disabled>Export Excel</button><button class="btn" id="clearBtn" disabled>Bersihkan</button></div></div>
@@ -112,7 +112,7 @@
   if(/\bwithdraw\b/.test(d))return {key:"category:withdraw",label:"WITHDRAW",type:"withdraw"};
   if(/\breferral\b/.test(d))return {key:"category:referral",label:"REFERRAL",type:"referral"};
   if(d.includes("kupon mingguan"))return {key:"category:kupon:mingguan",label:"KUPON MINGGUAN",type:"coupon"};
-  if(d.includes("bonus cashback")||(d.includes("cashback")&&d.includes("bonus")))return {key:"category:bonus:cashback",label:"BONUS CASHBACK",type:"bonus"};
+  if(d.includes("cashback"))return {key:"category:bonus:cashback",label:"BONUS CASHBACK",type:"bonus"};
   if(d.includes("bonus rollingan"))return {key:"category:bonus:rollingan",label:"BONUS ROLLINGAN",type:"bonus"};
   if(d.includes("bonus depo 20% slot")||d.includes("depo 20% slot"))return {key:"category:bonus:depo20slot",label:"BONUS DEPO 20% SLOT",type:"bonus"};
   if(d.includes("bonus new member 100%"))return {key:"category:bonus:newmember100slot",label:"BONUS NEW MEMBER 100% SLOT",type:"bonus"};
