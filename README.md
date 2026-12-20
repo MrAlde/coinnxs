@@ -1,4 +1,4 @@
-# B18 PROMO RECAP V1.5
+# B18 PROMO RECAP V1.6
 
 Dashboard untuk merekap transaksi B18 dari data yang ditempel langsung dari Excel.
 
