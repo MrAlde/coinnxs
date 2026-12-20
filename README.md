@@ -1,4 +1,4 @@
-# B18 PROMO RECAP V1.2
+# B18 PROMO RECAP V1.3
 
 Dashboard untuk merekap transaksi B18 dari data yang ditempel langsung dari Excel.
 
@@ -10,13 +10,9 @@ Dashboard untuk merekap transaksi B18 dari data yang ditempel langsung dari Exce
 5. Gunakan filter Description, Brand, dan tanggal untuk menyaring hasil.
 
 ## Rekap kategori otomatis
-Dashboard menampilkan empat kelompok:
-- **DEPOSIT**: semua Description yang mengandung kata Deposit.
-- **WITHDRAW**: semua Description yang mengandung kata Withdraw.
-- **BONUS ROLLINGAN**: semua Description yang mengandung frasa Bonus Rollingan.
-- **BONUS DEPO 20% SLOT**: semua Description yang mengandung frasa Bonus Depo 20% Slot.
+Dashboard selalu menampilkan kelompok **DEPOSIT** dan **WITHDRAW**. Selain itu, setiap Description yang mengandung kata **BONUS** otomatis dibuat menjadi kategori tersendiri berdasarkan nama Description-nya. Jadi BONUS ROLLINGAN, BONUS DEPO 20% SLOT, BONUS NEW MEMBER 100%, dan nama bonus lain yang muncul pada data akan direkap terpisah tanpa perlu mengubah aplikasi lagi.
 
-Setiap kategori menampilkan jumlah **ID unik** dari kolom **Remarks**, jumlah baris transaksi, dan total nominal **Amt**. Remarks kosong tidak dihitung sebagai ID; nominal setiap baris tetap dijumlahkan. ID Remarks yang sama dihitung satu kali untuk jumlah ID.
+Setiap kategori menampilkan jumlah **ID unik** dari kolom **Remarks**, jumlah baris transaksi, dan total nominal **Amt**. Remarks kosong tidak dihitung sebagai ID; nominal setiap baris tetap dijumlahkan. ID Remarks yang sama dihitung satu kali untuk jumlah ID. Transaksi bonus tidak digandakan ke kelompok DEPOSIT/WITHDRAW.
 
 ## Rekap dan export
 - Rekap Description: Description identik digabung, dengan jumlah transaksi, total Amt bersih, subtotal positif, dan subtotal negatif.
