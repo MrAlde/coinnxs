@@ -19,7 +19,7 @@
 </head>
 <body>
 <div class="wrap">
-<header><div class="brand"><div class="logo">B18</div><div><h1>B18 PROMO RECAP</h1><div class="sub">Dashboard rekap Description & total Amt</div></div></div><div class="version">V1.8 REFERRAL & CASHBACK GROUPING</div></header>
+<header><div class="brand"><div class="logo">B18</div><div><h1>B18 PROMO RECAP</h1><div class="sub">Dashboard rekap Description & total Amt</div></div></div><div class="version">V1.9 WEEKLY COUPON CATEGORY</div></header>
 <section class="panel upload">
  <div class="upload-row"><div class="upload-copy"><strong>Tempel data transaksi dari Excel</strong><span>Blok seluruh tabel di Excel (termasuk judul kolom), tekan Ctrl+C, lalu paste di kotak bawah.</span></div>
  <div class="actions"><button class="btn primary" id="processBtn">Proses Data</button><button class="btn green" id="exportBtn" disabled>Export Excel</button><button class="btn" id="clearBtn" disabled>Bersihkan</button></div></div>
@@ -111,6 +111,7 @@
   if(/\bdeposit\b/.test(d))return {key:"category:deposit",label:"DEPOSIT",type:"deposit"};
   if(/\bwithdraw\b/.test(d))return {key:"category:withdraw",label:"WITHDRAW",type:"withdraw"};
   if(/\breferral\b/.test(d))return {key:"category:referral",label:"REFERRAL",type:"referral"};
+  if(d.includes("kupon mingguan"))return {key:"category:kupon:mingguan",label:"KUPON MINGGUAN",type:"coupon"};
   if(d.includes("bonus cashback")||(d.includes("cashback")&&d.includes("bonus")))return {key:"category:bonus:cashback",label:"BONUS CASHBACK",type:"bonus"};
   if(d.includes("bonus rollingan"))return {key:"category:bonus:rollingan",label:"BONUS ROLLINGAN",type:"bonus"};
   if(d.includes("bonus depo 20% slot")||d.includes("depo 20% slot"))return {key:"category:bonus:depo20slot",label:"BONUS DEPO 20% SLOT",type:"bonus"};
@@ -138,7 +139,7 @@
   const map=new Map();
   rows.forEach(r=>{
    const info=groupInfo(r.description);
-   if(!["deposit","withdraw","referral","bonus"].includes(info.type))return;
+   if(!["deposit","withdraw","referral","coupon","bonus"].includes(info.type))return;
    if(!map.has(info.key))map.set(info.key,{key:info.key,label:info.label,rows:[],ids:new Set(),total:0});
    const g=map.get(info.key);g.rows.push(r);g.total+=r.amt;
    const id=norm(r.remarks);
@@ -146,7 +147,7 @@
   });
   return [...map.values()].map(g=>({label:g.label,idCount:g.ids.size,count:g.rows.length,total:g.total,type:groupInfo(g.label).type}))
    .sort((a,b)=>{
-    const order={"deposit":0,"withdraw":1,"referral":2,"bonus":3};
+    const order={"deposit":0,"withdraw":1,"referral":2,"coupon":3,"bonus":4};
     return (order[a.type]??4)-(order[b.type]??4)||a.label.localeCompare(b.label,"id");
    });
  }
