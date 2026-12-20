@@ -19,7 +19,7 @@
 </head>
 <body>
 <div class="wrap">
-<header><div class="brand"><div class="logo">B18</div><div><h1>B18 PROMO RECAP</h1><div class="sub">Dashboard rekap Description & total Amt</div></div></div><div class="version">V2.0 CASHBACK KEYWORD GROUPING</div></header>
+<header><div class="brand"><div class="logo">B18</div><div><h1>B18 PROMO RECAP</h1><div class="sub">Dashboard rekap Description & total Amt</div></div></div><div class="version">V2.1 TAMBAH COIN CATEGORY</div></header>
 <section class="panel upload">
  <div class="upload-row"><div class="upload-copy"><strong>Tempel data transaksi dari Excel</strong><span>Blok seluruh tabel di Excel (termasuk judul kolom), tekan Ctrl+C, lalu paste di kotak bawah.</span></div>
  <div class="actions"><button class="btn primary" id="processBtn">Proses Data</button><button class="btn green" id="exportBtn" disabled>Export Excel</button><button class="btn" id="clearBtn" disabled>Bersihkan</button></div></div>
@@ -105,9 +105,11 @@
    $("exportBtn").disabled=false;$("clearBtn").disabled=false;applyFilters();showTab("summary");
   }catch(err){$("status").textContent="Gagal memproses data: "+err.message;$("status").style.color="#ff9baa";}
  }
- function groupInfo(description){
+ function groupInfo(description,remarks){
   const original=txt(description)||"(TANPA DESCRIPTION)";
   const d=norm(original);
+  const remarkText=norm(remarks);
+  if(d.includes("from account id")&&remarkText.includes("top up agent credit"))return {key:"category:coin",label:"TAMBAH COIN",type:"coin"};
   if(/\bdeposit\b/.test(d))return {key:"category:deposit",label:"DEPOSIT",type:"deposit"};
   if(/\bwithdraw\b/.test(d))return {key:"category:withdraw",label:"WITHDRAW",type:"withdraw"};
   if(/\breferral\b/.test(d))return {key:"category:referral",label:"REFERRAL",type:"referral"};
@@ -128,7 +130,7 @@
  function groupsOf(rows){
   let map=new Map();
   rows.forEach(r=>{
-   const info=groupInfo(r.description);
+   const info=groupInfo(r.description,r.remarks);
    if(!map.has(info.key))map.set(info.key,{key:info.key,description:info.label,type:info.type,count:0,total:0,pos:0,neg:0});
    const g=map.get(info.key);g.count++;g.total+=r.amt;
    if(r.amt>0)g.pos+=r.amt;if(r.amt<0)g.neg+=r.amt;
@@ -138,16 +140,16 @@
  function categoryTotals(rows){
   const map=new Map();
   rows.forEach(r=>{
-   const info=groupInfo(r.description);
-   if(!["deposit","withdraw","referral","coupon","bonus"].includes(info.type))return;
-   if(!map.has(info.key))map.set(info.key,{key:info.key,label:info.label,rows:[],ids:new Set(),total:0});
+   const info=groupInfo(r.description,r.remarks);
+   if(!["deposit","withdraw","referral","coupon","coin","bonus"].includes(info.type))return;
+   if(!map.has(info.key))map.set(info.key,{key:info.key,label:info.label,type:info.type,rows:[],ids:new Set(),total:0});
    const g=map.get(info.key);g.rows.push(r);g.total+=r.amt;
    const id=norm(r.remarks);
    if(id&&!["-","n/a","na","null","undefined"].includes(id))g.ids.add(id);
   });
-  return [...map.values()].map(g=>({label:g.label,idCount:g.ids.size,count:g.rows.length,total:g.total,type:groupInfo(g.label).type}))
+  return [...map.values()].map(g=>({label:g.label,idCount:g.ids.size,count:g.rows.length,total:g.total,type:g.type}))
    .sort((a,b)=>{
-    const order={"deposit":0,"withdraw":1,"referral":2,"coupon":3,"bonus":4};
+    const order={"deposit":0,"withdraw":1,"referral":2,"coupon":3,"coin":4,"bonus":5};
     return (order[a.type]??4)-(order[b.type]??4)||a.label.localeCompare(b.label,"id");
    });
  }
@@ -168,7 +170,7 @@
  }
  function renderDetails(){
   const selectedGroup=selectedDescription?groupsOf(filteredRows).find(g=>g.key===selectedDescription):null;
-  let rows=showAllDetails?filteredRows:(selectedDescription?filteredRows.filter(r=>groupInfo(r.description).key===selectedDescription):[]);
+  let rows=showAllDetails?filteredRows:(selectedDescription?filteredRows.filter(r=>groupInfo(r.description,r.remarks).key===selectedDescription):[]);
   $("detailSubtitle").textContent=showAllDetails?"Menampilkan semua "+rows.length+" transaksi yang sesuai filter.":selectedGroup?rows.length+" transaksi untuk kategori: "+selectedGroup.description:"Pilih Description pada tab Rekap Description untuk melihat detail.";
   $("detailBody").innerHTML=rows.length?rows.map(r=>'<tr><td>'+esc(r.dateDisplay)+'</td><td>'+esc(r.brand||"-")+'</td><td class="desc">'+esc(r.description)+'</td><td>'+esc(r.remarks||"-")+'</td><td class="num '+(r.amt<0?"red-text":r.amt>0?"green-text":"")+'">'+fmt(r.amt)+'</td></tr>').join(""):'<tr><td colspan="5" class="empty">Pilih Description atau klik Tampilkan Semua.</td></tr>';
  }
