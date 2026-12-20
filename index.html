@@ -13,13 +13,13 @@
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.kpi{padding:16px;min-height:105px}.kpi-label{font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:#9db0cd;font-weight:800}.kpi-value{font-size:25px;font-weight:900;margin:7px 0 1px;font-variant-numeric:tabular-nums}.kpi-note{font-size:11px;color:var(--muted)}.green-text{color:var(--green)}.red-text{color:var(--red)}.purple-text{color:#b4a8ff}
 .filter-grid{display:grid;grid-template-columns:minmax(220px,2fr) minmax(130px,1fr) 150px 150px auto;gap:9px}.control{width:100%;min-width:0;border:1px solid #304563;background:#0a172a;color:var(--text);padding:11px 12px;border-radius:10px;outline:none}.control:focus{border-color:var(--purple)}.section-head,.table-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}.section-head h2,.table-top h2{font-size:14px;margin:0}
 .tabs{display:flex;gap:8px;margin-bottom:13px;flex-wrap:wrap}.tab{padding:9px 14px;border-radius:10px;border:1px solid #2a3d5a;background:#0e1b2e;color:#9eb0cd;cursor:pointer;font-weight:800;font-size:12px}.tab.active{background:#302d68;border-color:#625de0;color:#fff}
-.table-panel{overflow:hidden;margin-bottom:16px}.table-top{padding:15px 17px;border-bottom:1px solid var(--line);margin:0}.table-top span{font-size:11px;color:var(--muted)}.table-scroll{overflow:auto;max-height:500px}table{border-collapse:collapse;width:100%;min-width:760px}th{position:sticky;top:0;background:#192a44;color:#9fb4d3;text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.5px;padding:12px;z-index:1}td{padding:11px 12px;border-top:1px solid #213650;font-size:12px;vertical-align:top}tbody tr:hover{background:#172945}tr.selected{background:#252957}.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.desc{max-width:720px;min-width:300px;overflow-wrap:anywhere}.row-link{color:#c4c0ff;text-decoration:none;font-weight:700;cursor:pointer}.row-link:hover{text-decoration:underline}.count{display:inline-block;padding:3px 8px;border:1px solid #3a5275;border-radius:99px;color:#bfd1ec;font-size:10px}.empty{padding:38px 15px;text-align:center;color:var(--muted)}.hidden{display:none!important}.foot{text-align:center;color:#7187a7;font-size:11px;padding:5px 0 18px}
+.table-panel{overflow:hidden;margin-bottom:16px}.table-top{padding:15px 17px;border-bottom:1px solid var(--line);margin:0}.table-top span{font-size:11px;color:var(--muted)}.table-scroll{overflow:auto;max-height:500px}table{border-collapse:collapse;width:100%;min-width:820px}th{position:sticky;top:0;background:#192a44;color:#9fb4d3;text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.5px;padding:12px;z-index:1}td{padding:11px 12px;border-top:1px solid #213650;font-size:12px;vertical-align:top}tbody tr:hover{background:#172945}tr.selected{background:#252957}.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.desc{max-width:720px;min-width:300px;overflow-wrap:anywhere}.row-link{color:#c4c0ff;text-decoration:none;font-weight:700;cursor:pointer}.row-link:hover{text-decoration:underline}.count{display:inline-block;padding:3px 8px;border:1px solid #3a5275;border-radius:99px;color:#bfd1ec;font-size:10px}.empty{padding:38px 15px;text-align:center;color:var(--muted)}.hidden{display:none!important}.foot{text-align:center;color:#7187a7;font-size:11px;padding:5px 0 18px}
 @media(max-width:1000px){.kpis{grid-template-columns:repeat(2,1fr)}.filter-grid{grid-template-columns:1fr 1fr}.filter-grid .wide{grid-column:span 2}}@media(max-width:600px){.wrap{padding:13px}.kpis{gap:8px}.kpi{padding:12px;min-height:95px}.kpi-value{font-size:19px}header{align-items:flex-start}.version{font-size:10px}.filter-grid{grid-template-columns:1fr}.filter-grid .wide{grid-column:auto}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><div class="brand"><div class="logo">B18</div><div><h1>B18 PROMO RECAP</h1><div class="sub">Dashboard rekap Description & total Amt</div></div></div><div class="version">V1.1 COPY & PASTE</div></header>
+<header><div class="brand"><div class="logo">B18</div><div><h1>B18 PROMO RECAP</h1><div class="sub">Dashboard rekap Description & total Amt</div></div></div><div class="version">V1.2 CATEGORY RECAP</div></header>
 <section class="panel upload">
  <div class="upload-row"><div class="upload-copy"><strong>Tempel data transaksi dari Excel</strong><span>Blok seluruh tabel di Excel (termasuk judul kolom), tekan Ctrl+C, lalu paste di kotak bawah.</span></div>
  <div class="actions"><button class="btn primary" id="processBtn">Proses Data</button><button class="btn green" id="exportBtn" disabled>Export Excel</button><button class="btn" id="clearBtn" disabled>Bersihkan</button></div></div>
@@ -32,6 +32,10 @@
  <div class="panel kpi"><div class="kpi-label">Total Amt Bersih</div><div class="kpi-value" id="kpiNet">0.00</div><div class="kpi-note">Amt positif + negatif</div></div>
  <div class="panel kpi"><div class="kpi-label">Total Amt Positif</div><div class="kpi-value green-text" id="kpiPositive">0.00</div><div class="kpi-note">Subtotal nominal positif</div></div>
 </section>
+<section class="panel table-panel" id="categoryPanel">
+ <div class="table-top"><div><h2>Rekap Deposit, Withdraw & Bonus</h2><span>Jumlah ID unik dihitung dari kolom Remarks; total nominal dari Amt.</span></div><span id="categoryScope">Mengikuti filter aktif</span></div>
+ <div class="table-scroll"><table><thead><tr><th>Kategori</th><th class="num">Jumlah ID Unik</th><th class="num">Jumlah Transaksi</th><th class="num">Total Amt</th></tr></thead><tbody id="categoryBody"><tr><td colspan="4" class="empty">Tempel data transaksi untuk melihat rekap kategori.</td></tr></tbody></table></div>
+</section>
 <section class="panel filters"><div class="section-head"><h2>Filter Rekap</h2><small class="muted" id="filterInfo">Semua data</small></div>
  <div class="filter-grid"><input class="control wide" id="searchInput" placeholder="Cari Description..."><select class="control" id="brandSelect"><option value="">Semua Brand</option></select><input class="control" type="date" id="dateFrom" title="Tanggal awal"><input class="control" type="date" id="dateTo" title="Tanggal akhir"><button class="btn" id="resetBtn">Reset Filter</button></div>
  <div class="status" id="negativeInfo">Total Amt negatif: 0.00</div>
@@ -40,7 +44,7 @@
 <section class="panel table-panel" id="summaryPanel"><div class="table-top"><div><h2>Ringkasan per Description</h2><span>Description yang sama digabung dalam satu kelompok.</span></div><span id="summaryCount">0 kelompok</span></div>
  <div class="table-scroll"><table><thead><tr><th style="width:55%">Description</th><th class="num">Jumlah Transaksi</th><th class="num">Total Amt Bersih</th><th class="num">Amt Positif</th><th class="num">Amt Negatif</th></tr></thead><tbody id="summaryBody"><tr><td colspan="5" class="empty">Upload Excel untuk mulai merekap.</td></tr></tbody></table></div></section>
 <section class="panel table-panel hidden" id="detailPanel"><div class="table-top"><div><h2>Detail Transaksi</h2><span id="detailSubtitle">Pilih Description untuk melihat rinciannya.</span></div><button class="btn" id="allDetailsBtn">Kosongkan Pilihan</button></div>
- <div class="table-scroll"><table><thead><tr><th>Date & Time</th><th>Brand</th><th style="width:55%">Description</th><th class="num">Amt</th></tr></thead><tbody id="detailBody"><tr><td colspan="4" class="empty">Pilih Description pada tab rekap.</td></tr></tbody></table></div></section>
+ <div class="table-scroll"><table><thead><tr><th>Date & Time</th><th>Brand</th><th style="width:42%">Description</th><th>Remarks / ID</th><th class="num">Amt</th></tr></thead><tbody id="detailBody"><tr><td colspan="5" class="empty">Pilih Description pada tab rekap.</td></tr></tbody></table></div></section>
 <div class="foot">B18 Promo Recap · Pengelompokan berdasarkan Description · Perhitungan menggunakan nilai Amt asli</div>
 </div>
 <script>
@@ -66,7 +70,7 @@
  function ddisplay(v){return v instanceof Date&&!isNaN(v)?v.toLocaleString("id-ID"):txt(v);}
  function headerKey(v){return txt(v).toLowerCase().replace(/[^a-z0-9]/g,"");}
  function detectHeader(data){
-  let aliases={brand:["brand"],date:["datetime","dateandtime","date"],description:["description","deskripsi"],amt:["amt","amount","nominal"]};
+  let aliases={brand:["brand"],date:["datetime","dateandtime","date"],description:["description","deskripsi"],remarks:["remarks","remark"],amt:["amt","amount","nominal"]};
   for(let i=0;i<Math.min(data.length,30);i++){let cells=(data[i]||[]).map(headerKey),m={};Object.keys(aliases).forEach(k=>m[k]=cells.findIndex(x=>aliases[k].includes(x)));if(m.description>=0&&m.amt>=0)return {row:i,map:m};}
   throw Error("Header Description dan Amt tidak ditemukan. Pastikan judul kolom ikut disalin; nama Amt dengan titik (Amt.) juga didukung.");
  }
@@ -90,11 +94,11 @@
  function processPastedData(){
   try{
    let data=parsePastedText($("pasteInput").value),h=detectHeader(data),out=[];
-   for(let i=h.row+1;i<data.length;i++){let r=data[i]||[];if(!r.some(v=>txt(v)))continue;let desc=txt(r[h.map.description]),rawAmt=r[h.map.amt];if(!desc&&(rawAmt===""||rawAmt==null))continue;let dt=h.map.date>=0?r[h.map.date]:"",d=dateObj(dt);out.push({id:out.length+1,dateDisplay:ddisplay(dt),dateKey:dkey(d),brand:h.map.brand>=0?txt(r[h.map.brand]):"",description:desc||"(TANPA DESCRIPTION)",amt:amount(rawAmt)});}
+   for(let i=h.row+1;i<data.length;i++){let r=data[i]||[];if(!r.some(v=>txt(v)))continue;let desc=txt(r[h.map.description]),rawAmt=r[h.map.amt];if(!desc&&(rawAmt===""||rawAmt==null))continue;let dt=h.map.date>=0?r[h.map.date]:"",d=dateObj(dt);out.push({id:out.length+1,dateDisplay:ddisplay(dt),dateKey:dkey(d),brand:h.map.brand>=0?txt(r[h.map.brand]):"",description:desc||"(TANPA DESCRIPTION)",remarks:h.map.remarks>=0?txt(r[h.map.remarks]):"",amt:amount(rawAmt)});}
    if(!out.length)throw Error("Header ditemukan, tetapi tidak ada baris transaksi. Pastikan baris data ikut disalin.");
    allRows=out;selectedDescription=null;showAllDetails=false;
    $("fileName").textContent="Data ditempel: "+out.length.toLocaleString("id-ID")+" transaksi · Kolom Description dan Amt";
-   $("status").textContent="Berhasil membaca "+out.length.toLocaleString("id-ID")+" transaksi. Perhitungan hanya memakai kolom Amt; Current Credit Balance diabaikan.";
+   $("status").textContent="Berhasil membaca "+out.length.toLocaleString("id-ID")+" transaksi. ID unik dihitung dari Remarks; nominal hanya memakai Amt. Current Credit Balance diabaikan."+(h.map.remarks<0?" PERHATIAN: kolom Remarks tidak terdeteksi, jumlah ID unik akan 0.":"");
    $("status").style.color="";
    let brands=[...new Set(out.map(x=>x.brand).filter(Boolean))].sort();
    $("brandSelect").innerHTML='<option value="">Semua Brand</option>'+brands.map(b=>'<option value="'+esc(b)+'">'+esc(b)+'</option>').join("");
@@ -105,15 +109,30 @@
   let map=new Map();rows.forEach(r=>{let key=norm(r.description);if(!map.has(key))map.set(key,{description:r.description,count:0,total:0,pos:0,neg:0});let g=map.get(key);g.count++;g.total+=r.amt;if(r.amt>0)g.pos+=r.amt;if(r.amt<0)g.neg+=r.amt;});
   return [...map.values()].sort((a,b)=>Math.abs(b.total)-Math.abs(a.total)||b.count-a.count);
  }
+ function categoryTotals(rows){
+  const definitions=[
+   {label:"DEPOSIT",match:d=>d.includes("deposit")},
+   {label:"WITHDRAW",match:d=>d.includes("withdraw")},
+   {label:"BONUS ROLLINGAN",match:d=>d.includes("bonus rollingan")},
+   {label:"BONUS DEPO 20% SLOT",match:d=>d.replace(/\\s*%\\s*/g,"%").includes("bonus depo 20% slot")||d.replace(/\\s*%\\s*/g,"%").includes("depo 20% slot")}
+  ];
+  return definitions.map(def=>{
+   const matched=rows.filter(r=>def.match(norm(r.description)));
+   const ids=new Set(matched.map(r=>norm(r.remarks)).filter(v=>v&&!["-","n/a","na","null","undefined"].includes(v)));
+   return {label:def.label,idCount:ids.size,count:matched.length,total:matched.reduce((sum,r)=>sum+r.amt,0)};
+  });
+ }
  function applyFilters(){
   let q=norm($("searchInput").value),brand=$("brandSelect").value,from=$("dateFrom").value,to=$("dateTo").value;
   filteredRows=allRows.filter(r=>(!q||norm(r.description).includes(q))&&(!brand||r.brand===brand)&&(!from||!r.dateKey||r.dateKey>=from)&&(!to||!r.dateKey||r.dateKey<=to));
   selectedDescription=null;showAllDetails=false;render();
  }
  function render(){
-  let groups=groupsOf(filteredRows),sum=filteredRows.reduce((a,r)=>a+r.amt,0),pos=filteredRows.reduce((a,r)=>a+Math.max(0,r.amt),0),neg=filteredRows.reduce((a,r)=>a+Math.min(0,r.amt),0);
+  let groups=groupsOf(filteredRows),categories=categoryTotals(filteredRows),sum=filteredRows.reduce((a,r)=>a+r.amt,0),pos=filteredRows.reduce((a,r)=>a+Math.max(0,r.amt),0),neg=filteredRows.reduce((a,r)=>a+Math.min(0,r.amt),0);
   $("kpiRows").textContent=filteredRows.length.toLocaleString("id-ID");$("kpiDesc").textContent=groups.length.toLocaleString("id-ID");$("kpiNet").textContent=fmt(sum);$("kpiNet").className="kpi-value "+(sum<0?"red-text":sum>0?"green-text":"");$("kpiPositive").textContent=fmt(pos);$("negativeInfo").textContent="Total Amt negatif: "+fmt(neg);
   $("filterInfo").textContent=filteredRows.length.toLocaleString("id-ID")+" transaksi · "+groups.length.toLocaleString("id-ID")+" Description";$("summaryCount").textContent=groups.length.toLocaleString("id-ID")+" kelompok";
+  $("categoryBody").innerHTML=categories.map(c=>'<tr><td><strong>'+esc(c.label)+'</strong></td><td class="num">'+c.idCount.toLocaleString("id-ID")+'</td><td class="num">'+c.count.toLocaleString("id-ID")+'</td><td class="num '+(c.total<0?"red-text":c.total>0?"green-text":"")+'">'+fmt(c.total)+'</td></tr>').join("");
+  $("categoryScope").textContent=filteredRows.length.toLocaleString("id-ID")+" transaksi sesuai filter";
   $("summaryBody").innerHTML=groups.length?groups.map(g=>'<tr class="'+(selectedDescription&&norm(selectedDescription)===norm(g.description)?"selected":"")+'"><td class="desc"><a class="row-link" data-desc="'+esc(g.description)+'">'+esc(g.description)+'</a></td><td class="num"><span class="count">'+g.count.toLocaleString("id-ID")+' transaksi</span></td><td class="num '+(g.total<0?"red-text":g.total>0?"green-text":"")+'">'+fmt(g.total)+'</td><td class="num green-text">'+fmt(g.pos)+'</td><td class="num red-text">'+fmt(g.neg)+'</td></tr>').join(""):'<tr><td colspan="5" class="empty">Tidak ada transaksi yang cocok dengan filter.</td></tr>';
   $("summaryBody").querySelectorAll("[data-desc]").forEach(a=>a.addEventListener("click",()=>{selectedDescription=a.getAttribute("data-desc");showAllDetails=false;render();showTab("detail");}));
   renderDetails();
@@ -121,12 +140,12 @@
  function renderDetails(){
   let rows=showAllDetails?filteredRows:(selectedDescription?filteredRows.filter(r=>norm(r.description)===norm(selectedDescription)):[]);
   $("detailSubtitle").textContent=showAllDetails?"Menampilkan semua "+rows.length+" transaksi yang sesuai filter.":selectedDescription?rows.length+" transaksi untuk: "+selectedDescription:"Pilih Description pada tab Rekap Description untuk melihat detail.";
-  $("detailBody").innerHTML=rows.length?rows.map(r=>'<tr><td>'+esc(r.dateDisplay)+'</td><td>'+esc(r.brand||"-")+'</td><td class="desc">'+esc(r.description)+'</td><td class="num '+(r.amt<0?"red-text":r.amt>0?"green-text":"")+'">'+fmt(r.amt)+'</td></tr>').join(""):'<tr><td colspan="4" class="empty">Pilih Description atau klik Tampilkan Semua.</td></tr>';
+  $("detailBody").innerHTML=rows.length?rows.map(r=>'<tr><td>'+esc(r.dateDisplay)+'</td><td>'+esc(r.brand||"-")+'</td><td class="desc">'+esc(r.description)+'</td><td>'+esc(r.remarks||"-")+'</td><td class="num '+(r.amt<0?"red-text":r.amt>0?"green-text":"")+'">'+fmt(r.amt)+'</td></tr>').join(""):'<tr><td colspan="5" class="empty">Pilih Description atau klik Tampilkan Semua.</td></tr>';
  }
  function showTab(t){let s=t==="summary";$("summaryPanel").classList.toggle("hidden",!s);$("detailPanel").classList.toggle("hidden",s);$("summaryTab").classList.toggle("active",s);$("detailTab").classList.toggle("active",!s);}
  function exportExcel(){
-  if(!window.XLSX||!filteredRows.length)return;let g=groupsOf(filteredRows),summary=[["Description","Jumlah Transaksi","Total Amt Bersih","Amt Positif","Amt Negatif"],...g.map(x=>[x.description,x.count,x.total,x.pos,x.neg])],details=[["Date & Time","Brand","Description","Amt"],...filteredRows.map(x=>[x.dateDisplay,x.brand,x.description,x.amt])],wb=XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(summary),"Rekap Description");XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(details),"Detail Transaksi");XLSX.writeFile(wb,"B18-Promo-Recap-"+new Date().toISOString().slice(0,10)+".xlsx");
+  if(!window.XLSX||!filteredRows.length)return;let g=groupsOf(filteredRows),cats=categoryTotals(filteredRows),summary=[["Description","Jumlah Transaksi","Total Amt Bersih","Amt Positif","Amt Negatif"],...g.map(x=>[x.description,x.count,x.total,x.pos,x.neg])],categorySheet=[["Kategori","Jumlah ID Unik (Remarks)","Jumlah Transaksi","Total Amt"],...cats.map(x=>[x.label,x.idCount,x.count,x.total])],details=[["Date & Time","Brand","Description","Remarks / ID","Amt"],...filteredRows.map(x=>[x.dateDisplay,x.brand,x.description,x.remarks,x.amt])],wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(categorySheet),"Rekap Kategori");XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(summary),"Rekap Description");XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(details),"Detail Transaksi");XLSX.writeFile(wb,"B18-Promo-Recap-"+new Date().toISOString().slice(0,10)+".xlsx");
  }
  $("processBtn").onclick=processPastedData;$("pasteInput").addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="Enter")processPastedData();});
  $("exportBtn").onclick=exportExcel;$("clearBtn").onclick=()=>{allRows=[];filteredRows=[];selectedDescription=null;showAllDetails=false;$("pasteInput").value="";$("fileName").textContent="Belum ada data yang ditempel.";$("status").textContent="Data sudah dibersihkan.";$("status").style.color="";$("searchInput").value="";$("brandSelect").innerHTML='<option value="">Semua Brand</option>';$("dateFrom").value="";$("dateTo").value="";$("exportBtn").disabled=true;$("clearBtn").disabled=true;render();showTab("summary");};
