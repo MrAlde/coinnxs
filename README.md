@@ -1,4 +1,4 @@
-# B18 PROMO RECAP V1.7
+# B18 PROMO RECAP V1.8
 
 Dashboard untuk merekap transaksi B18 dari data yang ditempel langsung dari Excel.
 
@@ -10,13 +10,17 @@ Dashboard untuk merekap transaksi B18 dari data yang ditempel langsung dari Exce
 5. Gunakan filter Description, Brand, dan tanggal untuk menyaring hasil.
 
 ## Rekap kategori otomatis
-Dashboard mempertahankan empat kelompok utama yang dijumlahkan bersama:
-- **DEPOSIT**: semua Description transaksi deposit.
-- **WITHDRAW**: semua Description transaksi withdraw.
-- **BONUS ROLLINGAN**: seluruh transaksi yang nama Description-nya mengandung Bonus Rollingan digabung menjadi satu total.
-- **BONUS DEPO 20% SLOT**: seluruh transaksi yang nama Description-nya mengandung Bonus Depo 20% Slot digabung menjadi satu total.
+Dashboard menggabungkan transaksi ke kategori:
+- **DEPOSIT**: semua Description yang mengandung kata Deposit sebagai kata utuh.
+- **WITHDRAW**: semua Description yang mengandung kata Withdraw sebagai kata utuh.
+- **REFERRAL**: semua transaksi Referral digabung menjadi satu kategori.
+- **BONUS CASHBACK**: semua variasi Bonus Cashback (persentase, Slot, Live Casino, Sportsbook, dan variasi lainnya) digabung menjadi satu kategori.
+- **BONUS ROLLINGAN**: seluruh transaksi Bonus Rollingan digabung.
+- **BONUS DEPO 20% SLOT**: seluruh transaksi Bonus Depo 20% Slot digabung.
+- **BONUS NEW MEMBER 100% SLOT**: seluruh transaksi Bonus New Member 100% Slot digabung.
+- Bonus lain otomatis menjadi kategori tambahan berdasarkan nama bonus sebelum kode klaim dan nama akun.
 
-Bonus lain di luar kelompok utama otomatis dibuat menjadi kategori tambahan berdasarkan nama bonus sebelum kode klaim dalam tanda kurung siku dan nama akun. Contohnya **BONUS NEW MEMBER 100% SLOT** mendapat satu baris sendiri; semua klaim bonus new member dengan ID dan nama akun berbeda digabung menjadi satu total. Jika ada jenis bonus baru lain, kategori tersebut ikut muncul otomatis. Pengelompokan ini berlaku di tabel Rekap Kategori maupun Rekap Description; tabel Detail Transaksi tetap menyimpan setiap baris aslinya.
+Pengelompokan berlaku di tabel Rekap Kategori dan Rekap Description. Detail Transaksi tetap menyimpan setiap baris Description aslinya. Kata Bonus yang hanya muncul sebagai bagian nama akun (misalnya Deposit B18Bonus333) tidak akan mengubah transaksi Deposit menjadi kategori bonus.
 
 Setiap kategori menampilkan jumlah **ID unik** dari kolom **Remarks**, jumlah baris transaksi, dan total nominal **Amt**. Remarks kosong tidak dihitung sebagai ID; nominal setiap baris tetap dijumlahkan. ID Remarks yang sama dihitung satu kali untuk jumlah ID.
 ## Rekap dan export
