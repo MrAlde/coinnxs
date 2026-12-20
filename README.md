@@ -1,4 +1,4 @@
-# B18 PROMO RECAP V1.3
+# B18 PROMO RECAP V1.4
 
 Dashboard untuk merekap transaksi B18 dari data yang ditempel langsung dari Excel.
 
@@ -10,10 +10,15 @@ Dashboard untuk merekap transaksi B18 dari data yang ditempel langsung dari Exce
 5. Gunakan filter Description, Brand, dan tanggal untuk menyaring hasil.
 
 ## Rekap kategori otomatis
-Dashboard selalu menampilkan kelompok **DEPOSIT** dan **WITHDRAW**. Selain itu, setiap Description yang mengandung kata **BONUS** otomatis dibuat menjadi kategori tersendiri berdasarkan nama Description-nya. Jadi BONUS ROLLINGAN, BONUS DEPO 20% SLOT, BONUS NEW MEMBER 100%, dan nama bonus lain yang muncul pada data akan direkap terpisah tanpa perlu mengubah aplikasi lagi.
+Dashboard mempertahankan empat kelompok utama yang dijumlahkan bersama:
+- **DEPOSIT**: semua Description transaksi deposit.
+- **WITHDRAW**: semua Description transaksi withdraw.
+- **BONUS ROLLINGAN**: seluruh transaksi yang nama Description-nya mengandung Bonus Rollingan digabung menjadi satu total.
+- **BONUS DEPO 20% SLOT**: seluruh transaksi yang nama Description-nya mengandung Bonus Depo 20% Slot digabung menjadi satu total.
 
-Setiap kategori menampilkan jumlah **ID unik** dari kolom **Remarks**, jumlah baris transaksi, dan total nominal **Amt**. Remarks kosong tidak dihitung sebagai ID; nominal setiap baris tetap dijumlahkan. ID Remarks yang sama dihitung satu kali untuk jumlah ID. Transaksi bonus tidak digandakan ke kelompok DEPOSIT/WITHDRAW.
+Bonus lain di luar dua kelompok utama tersebut otomatis dibuat menjadi kategori tambahan berdasarkan nama Description. Contohnya **BONUS NEW MEMBER 100%** mendapat satu baris sendiri; seluruh transaksi dengan nama Description yang sama digabung menjadi satu total. Jika ada jenis bonus baru lain, kategori tersebut ikut muncul otomatis.
 
+Setiap kategori menampilkan jumlah **ID unik** dari kolom **Remarks**, jumlah baris transaksi, dan total nominal **Amt**. Remarks kosong tidak dihitung sebagai ID; nominal setiap baris tetap dijumlahkan. ID Remarks yang sama dihitung satu kali untuk jumlah ID.
 ## Rekap dan export
 - Rekap Description: Description identik digabung, dengan jumlah transaksi, total Amt bersih, subtotal positif, dan subtotal negatif.
 - Detail transaksi menampilkan Date & Time, Brand, Description, Remarks/ID, dan Amt.

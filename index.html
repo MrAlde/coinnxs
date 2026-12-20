@@ -19,7 +19,7 @@
 </head>
 <body>
 <div class="wrap">
-<header><div class="brand"><div class="logo">B18</div><div><h1>B18 PROMO RECAP</h1><div class="sub">Dashboard rekap Description & total Amt</div></div></div><div class="version">V1.3 AUTO BONUS CATEGORIES</div></header>
+<header><div class="brand"><div class="logo">B18</div><div><h1>B18 PROMO RECAP</h1><div class="sub">Dashboard rekap Description & total Amt</div></div></div><div class="version">V1.4 FIXED + AUTO BONUS GROUPS</div></header>
 <section class="panel upload">
  <div class="upload-row"><div class="upload-copy"><strong>Tempel data transaksi dari Excel</strong><span>Blok seluruh tabel di Excel (termasuk judul kolom), tekan Ctrl+C, lalu paste di kotak bawah.</span></div>
  <div class="actions"><button class="btn primary" id="processBtn">Proses Data</button><button class="btn green" id="exportBtn" disabled>Export Excel</button><button class="btn" id="clearBtn" disabled>Bersihkan</button></div></div>
@@ -114,23 +114,25 @@
    const ids=new Set(matched.map(r=>norm(r.remarks)).filter(v=>v&& !["-","n/a","na","null","undefined"].includes(v)));
    return {label,idCount:ids.size,count:matched.length,total:matched.reduce((sum,r)=>sum+r.amt,0)};
   }
-  const bonusMap=new Map();
+  const isRolling=d=>d.includes("bonus rollingan");
+  const isBonusDepo=d=>d.replace(/\\s*%\\s*/g,"%").includes("bonus depo 20% slot")||d.replace(/\\s*%\\s*/g,"%").includes("depo 20% slot");
+  const result=[
+   summarize("DEPOSIT",rows.filter(r=>{const d=norm(r.description);return !d.includes("bonus")&&d.includes("deposit");})),
+   summarize("WITHDRAW",rows.filter(r=>{const d=norm(r.description);return !d.includes("bonus")&&d.includes("withdraw");})),
+   summarize("BONUS ROLLINGAN",rows.filter(r=>isRolling(norm(r.description)))),
+   summarize("BONUS DEPO 20% SLOT",rows.filter(r=>isBonusDepo(norm(r.description))))
+  ];
+  const otherBonus=new Map();
   rows.forEach(r=>{
    const key=norm(r.description);
-   if(key.includes("bonus")){
-    if(!bonusMap.has(key))bonusMap.set(key,{label:r.description,rows:[]});
-    bonusMap.get(key).rows.push(r);
-   }
+   if(!key.includes("bonus")||isRolling(key)||isBonusDepo(key))return;
+   if(!otherBonus.has(key))otherBonus.set(key,{label:r.description,rows:[]});
+   otherBonus.get(key).rows.push(r);
   });
-  const nonBonusRows=rows.filter(r=>!norm(r.description).includes("bonus"));
-  const result=[
-   summarize("DEPOSIT",nonBonusRows.filter(r=>norm(r.description).includes("deposit"))),
-   summarize("WITHDRAW",nonBonusRows.filter(r=>norm(r.description).includes("withdraw")))
-  ];
-  const bonusCategories=[...bonusMap.values()]
+  const extra=[...otherBonus.values()]
    .sort((a,b)=>a.label.localeCompare(b.label,"id"))
    .map(item=>summarize(item.label,item.rows));
-  return result.concat(bonusCategories);
+  return result.concat(extra);
  }
  function applyFilters(){
   let q=norm($("searchInput").value),brand=$("brandSelect").value,from=$("dateFrom").value,to=$("dateTo").value;
