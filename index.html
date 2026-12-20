@@ -19,7 +19,7 @@
 </head>
 <body>
 <div class="wrap">
-<header><div class="brand"><div class="logo">B18</div><div><h1>B18 PROMO RECAP</h1><div class="sub">Dashboard rekap Description & total Amt</div></div></div><div class="version">V2.2 REMOVE UNIQUE ID COLUMN</div></header>
+<header><div class="brand"><div class="logo">NXXS</div><div><h1>COINDAN</h1><div class="sub">Dashboard rekap Description & total Amt</div></div></div><div class="version">KENZO</div></header>
 <section class="panel upload">
  <div class="upload-row"><div class="upload-copy"><strong>Tempel data transaksi dari Excel</strong><span>Blok seluruh tabel di Excel (termasuk judul kolom), tekan Ctrl+C, lalu paste di kotak bawah.</span></div>
  <div class="actions"><button class="btn primary" id="processBtn">Proses Data</button><button class="btn green" id="exportBtn" disabled>Export Excel</button><button class="btn" id="clearBtn" disabled>Bersihkan</button></div></div>
@@ -45,7 +45,7 @@
  <div class="table-scroll"><table><thead><tr><th style="width:55%">Description</th><th class="num">Jumlah Transaksi</th><th class="num">Total Amt Bersih</th><th class="num">Amt Positif</th><th class="num">Amt Negatif</th></tr></thead><tbody id="summaryBody"><tr><td colspan="5" class="empty">Upload Excel untuk mulai merekap.</td></tr></tbody></table></div></section>
 <section class="panel table-panel hidden" id="detailPanel"><div class="table-top"><div><h2>Detail Transaksi</h2><span id="detailSubtitle">Pilih Description untuk melihat rinciannya.</span></div><button class="btn" id="allDetailsBtn">Kosongkan Pilihan</button></div>
  <div class="table-scroll"><table><thead><tr><th>Date & Time</th><th>Brand</th><th style="width:42%">Description</th><th>Remarks / ID</th><th class="num">Amt</th></tr></thead><tbody id="detailBody"><tr><td colspan="5" class="empty">Pilih Description pada tab rekap.</td></tr></tbody></table></div></section>
-<div class="foot">B18 Promo Recap · Pengelompokan berdasarkan Description · Perhitungan menggunakan nilai Amt asli</div>
+<div class="foot">COINDAN · Pengelompokan berdasarkan Description · Perhitungan menggunakan nilai Amt asli</div>
 </div>
 <script>
 (function(){
@@ -175,7 +175,7 @@
  function showTab(t){let s=t==="summary";$("summaryPanel").classList.toggle("hidden",!s);$("detailPanel").classList.toggle("hidden",s);$("summaryTab").classList.toggle("active",s);$("detailTab").classList.toggle("active",!s);}
  function exportExcel(){
   if(!window.XLSX||!filteredRows.length)return;let g=groupsOf(filteredRows),cats=categoryTotals(filteredRows),summary=[["Description","Jumlah Transaksi","Total Amt Bersih","Amt Positif","Amt Negatif"],...g.map(x=>[x.description,x.count,x.total,x.pos,x.neg])],categorySheet=[["Kategori","Jumlah Transaksi","Total Amt"],...cats.map(x=>[x.label,x.count,x.total])],details=[["Date & Time","Brand","Description","Remarks / ID","Amt"],...filteredRows.map(x=>[x.dateDisplay,x.brand,x.description,x.remarks,x.amt])],wb=XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(categorySheet),"Rekap Kategori");XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(summary),"Rekap Description");XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(details),"Detail Transaksi");XLSX.writeFile(wb,"B18-Promo-Recap-"+new Date().toISOString().slice(0,10)+".xlsx");
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(categorySheet),"Rekap Kategori");XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(summary),"Rekap Description");XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(details),"Detail Transaksi");XLSX.writeFile(wb,"COINDAN-"+new Date().toISOString().slice(0,10)+".xlsx");
  }
  $("processBtn").onclick=processPastedData;$("pasteInput").addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="Enter")processPastedData();});
  $("exportBtn").onclick=exportExcel;$("clearBtn").onclick=()=>{allRows=[];filteredRows=[];selectedDescription=null;showAllDetails=false;$("pasteInput").value="";$("fileName").textContent="Belum ada data yang ditempel.";$("status").textContent="Data sudah dibersihkan.";$("status").style.color="";$("searchInput").value="";$("brandSelect").innerHTML='<option value="">Semua Brand</option>';$("dateFrom").value="";$("dateTo").value="";$("exportBtn").disabled=true;$("clearBtn").disabled=true;render();showTab("summary");};
