@@ -15,9 +15,40 @@
 .tabs{display:flex;gap:8px;margin-bottom:13px;flex-wrap:wrap}.tab{padding:9px 14px;border-radius:10px;border:1px solid #2a3d5a;background:#0e1b2e;color:#9eb0cd;cursor:pointer;font-weight:800;font-size:12px}.tab.active{background:#302d68;border-color:#625de0;color:#fff}
 .table-panel{overflow:hidden;margin-bottom:16px}.table-top{padding:15px 17px;border-bottom:1px solid var(--line);margin:0}.table-top span{font-size:11px;color:var(--muted)}.table-scroll{overflow:auto;max-height:500px}table{border-collapse:collapse;width:100%;min-width:820px}th{position:sticky;top:0;background:#192a44;color:#9fb4d3;text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.5px;padding:12px;z-index:1}td{padding:11px 12px;border-top:1px solid #213650;font-size:12px;vertical-align:top}tbody tr:hover{background:#172945}tr.selected{background:#252957}.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.desc{max-width:720px;min-width:300px;overflow-wrap:anywhere}.row-link{color:#c4c0ff;text-decoration:none;font-weight:700;cursor:pointer}.row-link:hover{text-decoration:underline}.count{display:inline-block;padding:3px 8px;border:1px solid #3a5275;border-radius:99px;color:#bfd1ec;font-size:10px}.empty{padding:38px 15px;text-align:center;color:var(--muted)}.hidden{display:none!important}.foot{text-align:center;color:#7187a7;font-size:11px;padding:5px 0 18px}
 @media(max-width:1000px){.kpis{grid-template-columns:repeat(2,1fr)}.filter-grid{grid-template-columns:1fr 1fr}.filter-grid .wide{grid-column:span 2}}@media(max-width:600px){.wrap{padding:13px}.kpis{gap:8px}.kpi{padding:12px;min-height:95px}.kpi-value{font-size:19px}header{align-items:flex-start}.version{font-size:10px}.filter-grid{grid-template-columns:1fr}.filter-grid .wide{grid-column:auto}}
+
+/* Shared PIN access gate */
+.pin-gate{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:20px;background:rgba(4,10,20,.94);backdrop-filter:blur(14px)}
+.pin-gate[hidden]{display:none!important}
+.pin-card{width:min(100%,390px);padding:27px 24px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#12213a,#0d192b);box-shadow:0 24px 70px #0009;text-align:center}
+.pin-logo{width:48px;height:48px;margin:0 auto 12px;border-radius:15px;background:linear-gradient(135deg,#5c73ff,#a16bff);display:grid;place-items:center;font-weight:900;font-size:17px}
+.pin-kicker{font-size:10px;letter-spacing:1.3px;color:#aebcff;font-weight:900}
+.pin-card h2{font-size:21px;margin:9px 0 5px}
+.pin-description{font-size:12px;color:var(--muted);margin:0 0 20px}
+.pin-label{display:block;text-align:left;font-size:11px;color:#b8c8e2;font-weight:800;margin:0 0 7px}
+.pin-input{width:100%;border:1px solid #3a5275;background:#091629;color:var(--text);padding:14px 12px;border-radius:11px;outline:none;text-align:center;font-size:22px;letter-spacing:9px;font-weight:900}
+.pin-input:focus{border-color:var(--purple);box-shadow:0 0 0 3px #8b83ff22}
+.pin-message{min-height:22px;margin:10px 0 8px;font-size:11px;color:var(--red)}
+.pin-submit{width:100%;border:0;border-radius:11px;padding:12px 14px;background:linear-gradient(120deg,#6576ff,#956bff);color:white;font-weight:900;cursor:pointer}
+
 </style>
 </head>
 <body>
+
+<div class="pin-gate" id="pinGate" role="dialog" aria-modal="true" aria-labelledby="pinGateTitle">
+  <div class="pin-card">
+    <div class="pin-logo">NXS</div>
+    <div class="pin-kicker">COIN · AKSES TERKUNCI</div>
+    <h2 id="pinGateTitle">Masukkan PIN</h2>
+    <p class="pin-description">Masukkan PIN 6 digit untuk membuka dashboard COIN.</p>
+    <form id="pinForm" autocomplete="off">
+      <label class="pin-label" for="pinFirst">PIN 6 digit</label>
+      <input class="pin-input" id="pinFirst" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" placeholder="••••••" required>
+      <div class="pin-message" id="pinMessage" role="status" aria-live="polite"></div>
+      <button class="pin-submit" id="pinSubmit" type="submit">Buka COIN</button>
+    </form>
+  </div>
+</div>
+
 <div class="wrap">
 <header><div class="brand"><div class="logo">NXS</div><div><h1>COIN</h1><div class="sub">Dashboard rekap Description & total Amt</div></div></div><div class="version">KENZO</div></header>
 <section class="panel upload">
@@ -185,5 +216,6 @@
  $("summaryTab").onclick=()=>showTab("summary");$("detailTab").onclick=()=>showTab("detail");$("allDetailsBtn").onclick=()=>{selectedDescription=null;showAllDetails=true;renderDetails();};
 })();
 </script>
+<script src="pin-lock.js?v=1"></script>
 </body>
 </html>
